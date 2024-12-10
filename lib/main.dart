@@ -6,8 +6,6 @@ import 'package:truth_or_dare/screens/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final gameProvider = GameProvider();
-  await gameProvider.loadCustomQuestions();
 
   runApp(
     MultiProvider(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import '../models/player.dart';
@@ -9,21 +10,41 @@ class GameProvider extends ChangeNotifier {
   final List<Player> _players = [];
   int _currentPlayerIndex = 0;
 
-  final List<Question> _questions = [
-    Question(text: "Если бы ты мог изменить одно событие из своей жизни, что бы это было?", isTruth: true),
-    Question(text: "Сделай 10 прыжков на одной ноге.", isTruth: false),
-    Question(text: "Кого из игроков ты считаешь самым смешным?", isTruth: true),
-    Question(text: "Станцуй как робот в течение 30 секунд.", isTruth: false),
-  ];
+  final List<Question> _questions = [];
 
   List<Question> get allQuestions => List.unmodifiable(_questions);
+
+  GameProvider() {
+    _loadInitialQuestions(); // Загрузка вопросов при инициализации
+  }
+
+  Future<void> _loadInitialQuestions() async {
+    // Загрузка базовых вопросов из JSON-файлов
+    final truthQuestions = await _loadQuestionsFromJson('assets/questions/truth_questions.json', true);
+    final dareQuestions = await _loadQuestionsFromJson('assets/questions/dare_questions.json', false);
+    _questions.addAll([...truthQuestions, ...dareQuestions]);
+
+    // Загрузка пользовательских вопросов из shared_preferences
+    await _loadCustomQuestions();
+    notifyListeners();
+  }
+
+  Future<List<Question>> _loadQuestionsFromJson(String path, bool isTruth) async {
+    try {
+      final jsonString = await rootBundle.loadString(path);
+      final List<dynamic> jsonData = jsonDecode(jsonString);
+      return jsonData.map((text) => Question(text: text, isTruth: isTruth)).toList();
+    } catch (e) {
+      return [];
+    }
+  }
 
   // Добавление пользовательского вопроса
   Future<void> addCustomQuestion(String text, bool isTruth) async {
     final newQuestion = Question(text: text, isTruth: isTruth, isCustom: true);
     _questions.add(newQuestion);
     notifyListeners();
-    await _saveCustomQuestions(); // Сохраняем в локальное хранилище
+    await _saveCustomQuestions();
   }
 
   // Сохранение пользовательских вопросов в shared_preferences
@@ -37,13 +58,12 @@ class GameProvider extends ChangeNotifier {
   }
 
   // Загрузка пользовательских вопросов из shared_preferences
-  Future<void> loadCustomQuestions() async {
+  Future<void> _loadCustomQuestions() async {
     final prefs = await SharedPreferences.getInstance();
     final customQuestions = prefs.getStringList('custom_questions') ?? [];
     _questions.addAll(
       customQuestions.map((q) => Question.fromMap(jsonDecode(q))),
     );
-    notifyListeners();
   }
 
   // Редактировать вопрос
@@ -55,14 +75,14 @@ class GameProvider extends ChangeNotifier {
     );
     _questions[index] = updatedQuestion;
     notifyListeners();
-    _saveCustomQuestions(); // Сохранение изменений
+    _saveCustomQuestions();
   }
 
-// Удалить вопрос
+  // Удалить вопрос
   void deleteQuestion(int index) {
     _questions.removeAt(index);
     notifyListeners();
-    _saveCustomQuestions(); // Сохранение изменений
+    _saveCustomQuestions();
   }
 
   void addPlayer(String name) {
