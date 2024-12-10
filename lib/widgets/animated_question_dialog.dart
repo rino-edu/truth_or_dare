@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 
 class AnimatedQuestionDialog extends StatefulWidget {
   final String title;
@@ -42,14 +43,36 @@ class _AnimatedQuestionDialogState extends State<AnimatedQuestionDialog>
     super.dispose();
   }
 
+  String _getAnimationPath(String title) {
+    // Возвращает путь к анимации в зависимости от заголовка
+    if (title == "Правда") {
+      return 'assets/animations/truth.json';
+    } else if (title == "Действие") {
+      return 'assets/animations/dare.json';
+    }
+    return '';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Center(
       child: ScaleTransition(
         scale: _scaleAnimation,
         child: AlertDialog(
-          title: Text(widget.title),
-          content: Text(widget.content),
+          title: Column(
+            children: [
+              // Добавляем Lottie анимацию
+              Lottie.asset(
+                _getAnimationPath(widget.title),
+                height: 100,
+                width: 100,
+                fit: BoxFit.contain,
+              ),
+              const SizedBox(height: 10),
+              Text(widget.title, style: const TextStyle(fontSize: 24)),
+            ],
+          ),
+          content: Text(widget.content, textAlign: TextAlign.center),
           actions: [
             TextButton(
               onPressed: widget.onClose,
