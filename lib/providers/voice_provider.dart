@@ -11,7 +11,7 @@ class VoiceProvider {
     // Настраиваем параметры речи
     await _tts.setLanguage('ru-RU'); // Русский язык
     await _tts.setSpeechRate(0.5); // Скорость речи (0.0 - 1.0)
-    await _tts.setVolume(1.0); // Громкость
+    await _tts.setVolume(0.5); // Громкость
     await _tts.setPitch(1.0); // Высота голоса (0.5 - 2.0)
   }
 

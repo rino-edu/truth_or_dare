@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../providers/voice_provider.dart';
+import '../widgets/animated_question_dialog.dart';
 
 class GameScreen extends StatelessWidget {
   const GameScreen({Key? key}) : super(key: key);
@@ -40,7 +43,7 @@ class GameScreen extends StatelessWidget {
               onPressed: () {
                 final question = gameProvider.getRandomQuestion(true);
                 _speakQuestion(voiceProvider, question.text);
-                _showQuestionDialog(context, question.text);
+                _showAnimatedDialog(context, "Правда", question.text);
               },
               child: const Text('Правда'),
             ),
@@ -49,9 +52,23 @@ class GameScreen extends StatelessWidget {
               onPressed: () {
                 final question = gameProvider.getRandomQuestion(false);
                 _speakQuestion(voiceProvider, question.text);
-                _showQuestionDialog(context, question.text);
+                _showAnimatedDialog(context, "Действие", question.text);
               },
               child: const Text('Действие'),
+            ),
+            const SizedBox(height: 30),
+            ElevatedButton(
+              onPressed: () {
+                final isTruth = Random().nextBool(); // Случайный выбор
+                final question = gameProvider.getRandomQuestion(isTruth);
+                _speakQuestion(voiceProvider, question.text);
+                _showAnimatedDialog(
+                  context,
+                  isTruth ? "Правда" : "Действие",
+                  question.text,
+                );
+              },
+              child: const Text('Случайный выбор'),
             ),
             const SizedBox(height: 30),
             ElevatedButton(
@@ -66,21 +83,16 @@ class GameScreen extends StatelessWidget {
     );
   }
 
-  void _showQuestionDialog(BuildContext context, String question) {
+  void _showAnimatedDialog(BuildContext context, String title, String content) {
     showDialog(
       context: context,
       builder: (ctx) {
-        return AlertDialog(
-          title: const Text('Задание'),
-          content: Text(question),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(ctx).pop();
-              },
-              child: const Text('ОК'),
-            ),
-          ],
+        return AnimatedQuestionDialog(
+          title: title,
+          content: content,
+          onClose: () {
+            Navigator.of(ctx).pop();
+          },
         );
       },
     );
