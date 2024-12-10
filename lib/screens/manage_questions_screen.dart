@@ -1,0 +1,154 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/game_provider.dart';
+import '../models/question.dart';
+import 'add_question_screen.dart';
+
+class ManageQuestionsScreen extends StatelessWidget {
+  const ManageQuestionsScreen({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final gameProvider = Provider.of<GameProvider>(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Управление вопросами'),
+      ),
+      bottomSheet: ElevatedButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const AddQuestionScreen(),
+            ),
+          );
+        },
+        child: const Text('Добавить вопрос'),
+      ),
+      body: ListView.builder(
+        itemCount: gameProvider.allQuestions.length,
+        itemBuilder: (context, index) {
+          final question = gameProvider.allQuestions[index];
+
+          // Показываем только пользовательские вопросы
+          if (!question.isCustom) return const SizedBox.shrink();
+
+          return ListTile(
+            title: Text(question.text),
+            subtitle: Text(question.isTruth ? 'Правда' : 'Действие'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.edit, color: Colors.blue),
+                  onPressed: () {
+                    _showEditDialog(context, gameProvider, question, index);
+                  },
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete, color: Colors.red),
+                  onPressed: () {
+                    _showDeleteDialog(context, gameProvider, index);
+                  },
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  void _showEditDialog(BuildContext context, GameProvider gameProvider, Question question, int index) {
+    final TextEditingController controller = TextEditingController(text: question.text);
+    bool isTruth = question.isTruth;
+
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text('Редактировать вопрос'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: controller,
+                    decoration: const InputDecoration(
+                      labelText: 'Вопрос или задание',
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      const Text('Действие'),
+                      Switch(
+                        value: isTruth,
+                        onChanged: (value) {
+                          setState(() {
+                            isTruth = value;
+                          });
+                        },
+                      ),
+                      const Text('Правда'),
+                    ],
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                  },
+                  child: const Text('Отмена'),
+                ),
+                TextButton(
+                  onPressed: () {
+                    if (controller.text.isNotEmpty) {
+                      gameProvider.updateQuestion(index, controller.text, isTruth);
+                      Navigator.pop(ctx);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Введите текст вопроса!')),
+                      );
+                    }
+                  },
+                  child: const Text('Сохранить'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  void _showDeleteDialog(BuildContext context, GameProvider gameProvider, int index) {
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          title: const Text('Удалить вопрос'),
+          content: const Text('Вы уверены, что хотите удалить этот вопрос?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+              },
+              child: const Text('Отмена'),
+            ),
+            TextButton(
+              onPressed: () {
+                gameProvider.deleteQuestion(index);
+                Navigator.pop(ctx);
+              },
+              child: const Text('Удалить'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
