@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
+import '../providers/voice_provider.dart';
 
 class GameScreen extends StatelessWidget {
   const GameScreen({Key? key}) : super(key: key);
@@ -8,10 +9,11 @@ class GameScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gameProvider = Provider.of<GameProvider>(context);
+    final voiceProvider = VoiceProvider();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Игра: Правда или Действие'),
+        title: const Text('Правда или Действие'),
         actions: [
           IconButton(
             onPressed: () {
@@ -37,6 +39,7 @@ class GameScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 final question = gameProvider.getRandomQuestion(true);
+                _speakQuestion(voiceProvider, question.text);
                 _showQuestionDialog(context, question.text);
               },
               child: const Text('Правда'),
@@ -45,6 +48,7 @@ class GameScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 final question = gameProvider.getRandomQuestion(false);
+                _speakQuestion(voiceProvider, question.text);
                 _showQuestionDialog(context, question.text);
               },
               child: const Text('Действие'),
@@ -80,5 +84,9 @@ class GameScreen extends StatelessWidget {
         );
       },
     );
+  }
+
+  void _speakQuestion(VoiceProvider voiceProvider, String question) {
+    voiceProvider.speak(question);
   }
 }
