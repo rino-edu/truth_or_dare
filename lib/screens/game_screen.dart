@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
+import '../providers/settings_provider.dart';
 import '../providers/voice_provider.dart';
 import '../widgets/animated_question_dialog.dart';
 
@@ -42,7 +43,7 @@ class GameScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 final question = gameProvider.getRandomQuestion(true);
-                _speakQuestion(voiceProvider, question.text);
+                _speakQuestion(context, voiceProvider, question.text);
                 _showAnimatedDialog(context, "Правда", question.text);
               },
               child: const Text('Правда'),
@@ -51,7 +52,7 @@ class GameScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 final question = gameProvider.getRandomQuestion(false);
-                _speakQuestion(voiceProvider, question.text);
+                _speakQuestion(context, voiceProvider, question.text);
                 _showAnimatedDialog(context, "Действие", question.text);
               },
               child: const Text('Действие'),
@@ -61,7 +62,7 @@ class GameScreen extends StatelessWidget {
               onPressed: () {
                 final isTruth = Random().nextBool(); // Случайный выбор
                 final question = gameProvider.getRandomQuestion(isTruth);
-                _speakQuestion(voiceProvider, question.text);
+                _speakQuestion(context, voiceProvider, question.text);
                 _showAnimatedDialog(
                   context,
                   isTruth ? "Правда" : "Действие",
@@ -98,7 +99,10 @@ class GameScreen extends StatelessWidget {
     );
   }
 
-  void _speakQuestion(VoiceProvider voiceProvider, String question) {
-    voiceProvider.speak(question);
+  void _speakQuestion(BuildContext context, VoiceProvider voiceProvider, String question) {
+    final settingsProvider = Provider.of<SettingsProvider>(context, listen: false);
+    if (settingsProvider.isVoiceEnabled) {
+      voiceProvider.speak(question);
+    }
   }
 }

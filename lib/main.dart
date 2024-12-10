@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:truth_or_dare/providers/game_provider.dart';
+import 'package:truth_or_dare/providers/settings_provider.dart';
 import 'package:truth_or_dare/screens/home_screen.dart';
 
 void main() async {
@@ -9,8 +10,11 @@ void main() async {
   await gameProvider.loadCustomQuestions();
 
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => gameProvider,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => GameProvider()),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
+      ],
       child: const TruthOrDareApp(),
     ),
   );
@@ -21,15 +25,13 @@ class TruthOrDareApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final settingsProvider = Provider.of<SettingsProvider>(context);
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Правда или Действие',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
-        brightness: Brightness.light,
-      ),
-      darkTheme: ThemeData(
-        brightness: Brightness.dark,
+        brightness: settingsProvider.isDarkTheme ? Brightness.dark : Brightness.light,
       ),
       home: const HomeScreen(),
     );
