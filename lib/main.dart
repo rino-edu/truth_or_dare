@@ -30,6 +30,15 @@ class TruthOrDareApp extends StatelessWidget {
       title: 'Правда или Действие',
       theme: ThemeData(
         brightness: settingsProvider.isDarkTheme ? Brightness.dark : Brightness.light,
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            elevation: 5,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+          ),
+        ),
       ),
       home: const HomeScreen(),
     );
