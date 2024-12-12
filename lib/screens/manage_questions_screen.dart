@@ -13,49 +13,92 @@ class ManageQuestionsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Управление вопросами'),
+        title: const Text(
+          'Управление вопросами',
+          style: const TextStyle(
+              color: Colors.white,
+              fontSize: 26,
+              fontWeight: FontWeight.w500
+          ),
+        ),
+        foregroundColor: Colors.white,
+        backgroundColor: const Color(0xff6063fa),
       ),
-      bottomSheet: ElevatedButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const AddQuestionScreen(),
+      bottomSheet: SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const AddQuestionScreen(),
+              ),
+            );
+          },
+          style: ElevatedButton.styleFrom(
+            foregroundColor: Colors.white,
+            backgroundColor: Colors.green,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
-          );
-        },
-        child: const Text('Добавить вопрос'),
+          ),
+          child: const Text('Добавить вопрос', style: const TextStyle(fontSize: 20)),
+        ),
       ),
-      body: ListView.builder(
-        itemCount: gameProvider.allQuestions.length,
-        itemBuilder: (context, index) {
-          final question = gameProvider.allQuestions[index];
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.bottomRight,
+            end: Alignment.topLeft,
+            colors: [
+              Color(0xfffd627d),
+              Color(0xff6063fa),
+            ],
+          ),
+        ),
+        child: ListView.builder(
+          itemCount: gameProvider.allQuestions.length,
+          itemBuilder: (context, index) {
+            final question = gameProvider.allQuestions[index];
 
-          // Показываем только пользовательские вопросы
-          if (!question.isCustom) return const SizedBox.shrink();
+            // Показываем только пользовательские вопросы
+            if (!question.isCustom) return const SizedBox.shrink();
 
-          return ListTile(
-            title: Text(question.text),
-            subtitle: Text(question.isTruth ? 'Правда' : 'Действие'),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.edit, color: Colors.blue),
-                  onPressed: () {
-                    _showEditDialog(context, gameProvider, question, index);
-                  },
+            return ListTile(
+              title: Text(
+                question.text,
+                style: const TextStyle(
+                  fontSize: 22,
+                  color: Colors.white,
                 ),
-                IconButton(
-                  icon: const Icon(Icons.delete, color: Colors.red),
-                  onPressed: () {
-                    _showDeleteDialog(context, gameProvider, index);
-                  },
+              ),
+              subtitle: Text(
+                question.isTruth ? 'Правда' : 'Действие',
+                style: const TextStyle(
+                  fontSize: 18,
+                  color: Color(0xffe8e8e8),
                 ),
-              ],
-            ),
-          );
-        },
+              ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.edit, color: Colors.blue, size: 28,),
+                    onPressed: () {
+                      _showEditDialog(context, gameProvider, question, index);
+                    },
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.delete, color: Colors.red, size: 28,),
+                    onPressed: () {
+                      _showDeleteDialog(context, gameProvider, index);
+                    },
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
