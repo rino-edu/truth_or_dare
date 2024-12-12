@@ -15,6 +15,9 @@ class _AddQuestionScreenState extends State<AddQuestionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -25,17 +28,17 @@ class _AddQuestionScreenState extends State<AddQuestionScreen> {
               fontWeight: FontWeight.w500
           ),
         ),
-        foregroundColor: Colors.white,
-        backgroundColor: const Color(0xff6063fa),
+        backgroundColor: theme.primaryColor,
+        foregroundColor: theme.colorScheme.onPrimary,
       ),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.bottomRight,
             end: Alignment.topLeft,
             colors: [
-              Color(0xfffd627d),
-              Color(0xff6063fa),
+              theme.colorScheme.secondaryContainer,
+              theme.colorScheme.primaryContainer,
             ],
           ),
         ),
@@ -46,26 +49,26 @@ class _AddQuestionScreenState extends State<AddQuestionScreen> {
             children: [
               TextField(
                 controller: _questionController,
-                style: const TextStyle(
-                  color: Color(0xfffd627d),
+                style: TextStyle(
+                  color: theme.colorScheme.secondary,
                   fontWeight: FontWeight.bold,
                 ),
                 decoration: InputDecoration(
                   labelText: 'Введите вопрос или задание',
-                  labelStyle: const TextStyle(
-                    color: Color(0xfffd627d),
+                  labelStyle: TextStyle(
+                    color: theme.colorScheme.secondary,
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(
-                      color: Color(0xfffd627d),
+                    borderSide: BorderSide(
+                      color: theme.colorScheme.secondary,
                       width: 2,
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(
-                      color: Color(0xfffd627d),
+                    borderSide: BorderSide(
+                      color: theme.colorScheme.secondary,
                       width: 2,
                     ),
                   ),
@@ -122,9 +125,13 @@ class _AddQuestionScreenState extends State<AddQuestionScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     foregroundColor: Colors.white,
-                    backgroundColor: Colors.green,
+                    backgroundColor: isDarkTheme ? Colors.black : Colors.green,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(
+                        color: isDarkTheme ? Colors.white : Colors.green,
+                        width: 2,
+                      )
                     ),
                   ),
                   child: const Text('Сохранить', style: const TextStyle(fontSize: 20)),

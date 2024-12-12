@@ -14,6 +14,8 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final gameProvider = Provider.of<GameProvider>(context);
     final TextEditingController playerController = TextEditingController();
+    final theme = Theme.of(context);
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
       onTap: () {
@@ -29,8 +31,8 @@ class HomeScreen extends StatelessWidget {
                 fontWeight: FontWeight.w500
             ),
           ),
-          backgroundColor: const Color(0xff6063fa),
-          foregroundColor: Colors.white,
+          backgroundColor: theme.primaryColor,
+          foregroundColor: theme.colorScheme.onPrimary,
           actions: [
             IconButton(
               icon: const Icon(
@@ -47,13 +49,13 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         body: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.bottomRight,
                 end: Alignment.topLeft,
                 colors: [
-                  Color(0xfffd627d),
-                  Color(0xff6063fa),
+                  theme.colorScheme.secondaryContainer,
+                  theme.colorScheme.primaryContainer,
                 ],
               )
           ),
@@ -64,26 +66,26 @@ class HomeScreen extends StatelessWidget {
               children: [
                 TextField(
                   controller: playerController,
-                  style: const TextStyle(
-                    color: Color(0xfffd627d),
+                  style: TextStyle(
+                    color: theme.colorScheme.secondary,
                     fontWeight: FontWeight.bold,
                   ),
                   decoration: InputDecoration(
                     labelText: 'Имя игрока',
-                    labelStyle: const TextStyle(
-                      color: Color(0xfffd627d),
+                    labelStyle: TextStyle(
+                      color: theme.colorScheme.secondary,
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(
-                        color: Color(0xfffd627d),
+                      borderSide: BorderSide(
+                        color: theme.colorScheme.secondary,
                         width: 2,
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(
-                        color: Color(0xfffd627d),
+                      borderSide: BorderSide(
+                        color: theme.colorScheme.secondary,
                         width: 2,
                       ),
                     ),
@@ -92,10 +94,14 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.purple,
+                    backgroundColor: theme.colorScheme.primary,
+                    foregroundColor: theme.colorScheme.onPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(
+                      side: BorderSide(
+                        color: theme.colorScheme.secondary,
+                        width: 2
+                      ),
                       borderRadius: BorderRadius.circular(25),
                     ),
                     elevation: 5,
@@ -109,7 +115,6 @@ class HomeScreen extends StatelessWidget {
                   child: const Text(
                     'Добавить игрока',
                     style: const TextStyle(
-                        color: Colors.white,
                         fontSize: 20,
                     ),
                   ),
@@ -118,9 +123,9 @@ class HomeScreen extends StatelessWidget {
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey),
+                      border: Border.all(color: theme.dividerColor),
                       borderRadius: BorderRadius.circular(10),
-                      color: Colors.grey.shade200,
+                      color: theme.cardColor,
                     ),
                     padding: const EdgeInsets.all(8.0),
                     child: ListView.builder(
@@ -129,12 +134,12 @@ class HomeScreen extends StatelessWidget {
                         return Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
-                            gradient: const LinearGradient(
+                            gradient: LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                Color(0xfffd627d),
-                                Color(0xff6063fa),
+                                theme.colorScheme.primary.withOpacity(0.5),
+                                theme.colorScheme.secondary.withOpacity(0.5),
                               ],
                             ),
                           ),
@@ -142,16 +147,16 @@ class HomeScreen extends StatelessWidget {
                           child: ListTile(
                             title: Text(
                                 gameProvider.players[index].name,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: theme.colorScheme.onPrimary,
                                 fontSize: 24,
                                 fontWeight: FontWeight.w500
                               ),
                             ),
                             trailing: IconButton(
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.close,
-                                color: Colors.white,
+                                color: theme.colorScheme.onPrimary,
                               ),
                               onPressed: () {
                                 gameProvider.removePlayer(index);
@@ -167,7 +172,7 @@ class HomeScreen extends StatelessWidget {
                 _buildFullWidthButton(
                   context,
                   label: 'Начать игру',
-                  color: Colors.green,
+                  color: isDarkTheme ? Colors.black : Colors.green,
                   onPressed: () {
                     if (gameProvider.players.isNotEmpty) {
                       Navigator.push(
@@ -185,7 +190,7 @@ class HomeScreen extends StatelessWidget {
                 _buildFullWidthButton(
                   context,
                   label: 'Добавить вопрос',
-                  color: Colors.blue,
+                  color: isDarkTheme ? Colors.black : Colors.blue,
                   onPressed: () {
                     Navigator.push(
                       context,
@@ -197,7 +202,7 @@ class HomeScreen extends StatelessWidget {
                 _buildFullWidthButton(
                   context,
                   label: 'Управление вопросами',
-                  color: Colors.orange,
+                  color: isDarkTheme ? Colors.black : Colors.orange,
                   onPressed: () {
                     Navigator.push(
                       context,
@@ -215,12 +220,17 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildFullWidthButton(BuildContext context,
       {required String label, required Color color, required VoidCallback onPressed}) {
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         foregroundColor: Colors.white,
         backgroundColor: color,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: isDarkTheme ? Colors.white : color,
+            width: 2,
+          )
         ),
       ),
       onPressed: onPressed,

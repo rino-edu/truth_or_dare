@@ -14,6 +14,8 @@ class GameScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final gameProvider = Provider.of<GameProvider>(context);
     final voiceProvider = VoiceProvider();
+    final theme = Theme.of(context);
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -25,8 +27,8 @@ class GameScreen extends StatelessWidget {
               fontWeight: FontWeight.w500
           ),
         ),
-        backgroundColor: const Color(0xff6063fa),
-        foregroundColor: Colors.white,
+        backgroundColor: theme.primaryColor,
+        foregroundColor: theme.colorScheme.onPrimary,
         actions: [
           IconButton(
             onPressed: () {
@@ -40,13 +42,13 @@ class GameScreen extends StatelessWidget {
       ),
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.bottomRight,
             end: Alignment.topLeft,
             colors: [
-              Color(0xfffd627d),
-              Color(0xff6063fa),
+              theme.colorScheme.secondaryContainer,
+              theme.colorScheme.primaryContainer,
             ],
           ),
         ),
@@ -71,10 +73,10 @@ class GameScreen extends StatelessWidget {
                 height: 100,
                 alignment: AlignmentDirectional.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xff6063fa),
+                  color: theme.colorScheme.primary,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: const Color(0xfffd627d),
+                    color: theme.colorScheme.secondary,
                     width: 3
                   ),
                 ),
@@ -103,9 +105,13 @@ class GameScreen extends StatelessWidget {
                         },
                         style: ElevatedButton.styleFrom(
                           foregroundColor: Colors.white,
-                          backgroundColor: Colors.green,
+                          backgroundColor: isDarkTheme ? Colors.black : Colors.green,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
+                            side: BorderSide(
+                              color: isDarkTheme ? Colors.white : Colors.green,
+                              width: 2,
+                            ),
                           ),
                         ),
                         child: const Text(
@@ -128,9 +134,13 @@ class GameScreen extends StatelessWidget {
                         },
                         style: ElevatedButton.styleFrom(
                           foregroundColor: Colors.white,
-                          backgroundColor: Colors.orange,
+                          backgroundColor: isDarkTheme ? Colors.black : Colors.orange,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
+                            side: BorderSide(
+                              color: isDarkTheme ? Colors.white : Colors.orange,
+                              width: 2,
+                            ),
                           ),
                         ),
                         child: const Text(
@@ -179,19 +189,28 @@ class GameScreen extends StatelessWidget {
                         question.text,
                       );
                     },
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: isDarkTheme ? Colors.white : theme.colorScheme.primary,
+                      backgroundColor: isDarkTheme ? Colors.black : theme.colorScheme.onPrimary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(
+                          color: isDarkTheme ? Colors.white : theme.colorScheme.primary,
+                          width: 2,
+                        ),
+                      ),
+                    ),
                     label: const Text(
                       'Случайный выбор',
                       style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xff6063fa)
                       ),
                       textAlign: TextAlign.start,
                     ),
                     icon: const Icon(
                       Icons.question_mark,
                       size: 26,
-                      color: Color(0xff6063fa),
                     ),
                     iconAlignment: IconAlignment.end,
                   ),
@@ -205,19 +224,28 @@ class GameScreen extends StatelessWidget {
                     onPressed: () {
                       gameProvider.nextPlayer();
                     },
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: isDarkTheme ? Colors.white : theme.colorScheme.primary,
+                      backgroundColor: isDarkTheme ? Colors.black : theme.colorScheme.onPrimary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(
+                          color: isDarkTheme ? Colors.white : theme.colorScheme.primary,
+                          width: 2,
+                        ),
+                      ),
+                    ),
                     label: const Text(
                       'Следующий игрок',
                       style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xff6063fa)
                       ),
                       textAlign: TextAlign.start,
                     ),
                     icon: const Icon(
                       Icons.next_plan_outlined,
                       size: 26,
-                      color: Color(0xff6063fa),
                     ),
                     iconAlignment: IconAlignment.end,
                   ),

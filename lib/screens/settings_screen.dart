@@ -9,6 +9,8 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
+    final theme = Theme.of(context);
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -20,17 +22,17 @@ class SettingsScreen extends StatelessWidget {
               fontWeight: FontWeight.w500
           ),
         ),
-        foregroundColor: Colors.white,
-        backgroundColor: const Color(0xff6063fa),
+        backgroundColor: theme.primaryColor,
+        foregroundColor: theme.colorScheme.onPrimary,
       ),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.bottomRight,
             end: Alignment.topLeft,
             colors: [
-              Color(0xfffd627d),
-              Color(0xff6063fa),
+              theme.colorScheme.secondaryContainer,
+              theme.colorScheme.primaryContainer,
             ],
           ),
         ),

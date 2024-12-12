@@ -10,6 +10,8 @@ class ManageQuestionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gameProvider = Provider.of<GameProvider>(context);
+    final theme = Theme.of(context);
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -21,8 +23,8 @@ class ManageQuestionsScreen extends StatelessWidget {
               fontWeight: FontWeight.w500
           ),
         ),
-        foregroundColor: Colors.white,
-        backgroundColor: const Color(0xff6063fa),
+        backgroundColor: theme.primaryColor,
+        foregroundColor: theme.colorScheme.onPrimary,
       ),
       bottomSheet: SizedBox(
         width: double.infinity,
@@ -37,22 +39,26 @@ class ManageQuestionsScreen extends StatelessWidget {
           },
           style: ElevatedButton.styleFrom(
             foregroundColor: Colors.white,
-            backgroundColor: Colors.green,
+            backgroundColor: isDarkTheme ? Colors.black : Colors.green,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
+              side: BorderSide(
+                color: isDarkTheme ? Colors.white : Colors.green,
+                width: 2,
+              )
             ),
           ),
           child: const Text('Добавить вопрос', style: const TextStyle(fontSize: 20)),
         ),
       ),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.bottomRight,
             end: Alignment.topLeft,
             colors: [
-              Color(0xfffd627d),
-              Color(0xff6063fa),
+              theme.colorScheme.secondaryContainer,
+              theme.colorScheme.primaryContainer,
             ],
           ),
         ),

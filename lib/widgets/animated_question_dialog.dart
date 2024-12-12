@@ -55,6 +55,9 @@ class _AnimatedQuestionDialogState extends State<AnimatedQuestionDialog>
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
+
     return Center(
       child: ScaleTransition(
         scale: _scaleAnimation,
@@ -82,7 +85,13 @@ class _AnimatedQuestionDialogState extends State<AnimatedQuestionDialog>
           actions: [
             TextButton(
               onPressed: widget.onClose,
-              child: const Text('ОК'),
+              child: Text(
+                'ОК',
+                style: TextStyle(
+                  color: theme.colorScheme.secondary,
+                  fontSize: 20
+                ),
+              ),
             ),
           ],
         ),
