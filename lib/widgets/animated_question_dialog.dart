@@ -64,15 +64,21 @@ class _AnimatedQuestionDialogState extends State<AnimatedQuestionDialog>
               // Добавляем Lottie анимацию
               Lottie.asset(
                 _getAnimationPath(widget.title),
-                height: 100,
-                width: 100,
+                height: 200,
+                width: 200,
                 fit: BoxFit.contain,
               ),
               const SizedBox(height: 10),
               Text(widget.title, style: const TextStyle(fontSize: 24)),
             ],
           ),
-          content: Text(widget.content, textAlign: TextAlign.center),
+          content: Text(
+              widget.content,
+              textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 20
+            ),
+          ),
           actions: [
             TextButton(
               onPressed: widget.onClose,
