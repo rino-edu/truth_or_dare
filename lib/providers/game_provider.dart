@@ -90,6 +90,11 @@ class GameProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void removePlayer(int index) {
+    _players.removeAt(index);
+    notifyListeners();
+  }
+
   String get currentPlayerName => _players.isNotEmpty
       ? _players[_currentPlayerIndex].name
       : "Нет игроков";

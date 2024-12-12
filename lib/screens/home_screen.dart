@@ -148,6 +148,15 @@ class HomeScreen extends StatelessWidget {
                                 fontWeight: FontWeight.w500
                               ),
                             ),
+                            trailing: IconButton(
+                              icon: const Icon(
+                                Icons.close,
+                                color: Colors.white,
+                              ),
+                              onPressed: () {
+                                gameProvider.removePlayer(index);
+                              },
+                            ),
                           ),
                         );
                       },
