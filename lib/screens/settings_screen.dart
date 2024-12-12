@@ -123,22 +123,32 @@ class SettingsScreen extends StatelessWidget {
   }
 
   void _showDialog(BuildContext context, String title, String content) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       builder: (ctx) {
         return AlertDialog(
           title: Text(title),
-          content: Text(content),
+          content: SingleChildScrollView(
+            child: Text(content), // Текст становится прокручиваемым
+          ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(ctx).pop();
               },
-              child: const Text('Закрыть'),
+              child: Text(
+                  'Закрыть',
+                style: TextStyle(
+                    color: theme.colorScheme.secondary,
+                    fontSize: 20
+                ),
+              ),
             ),
           ],
         );
       },
     );
   }
+
 }
